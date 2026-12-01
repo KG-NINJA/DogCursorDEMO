@@ -122,6 +122,8 @@ function processOutput(output, modelW, modelH) {
     const [batch, channels, anchors] = output.dims;
     let boxes = [];
     for (let i = 0; i < anchors; i++) {
+        // A dog detection must clear the threshold, even before the class comparison.
+        if (!(data[(4 + DOG_CLASS_ID) * anchors + i] > CONFIDENCE_THRESHOLD)) continue;
         let maxScore = 0;
         let maxClass = -1;
         for (let c = 0; c < 80; c++) {
